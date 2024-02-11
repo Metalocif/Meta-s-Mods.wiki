@@ -3,7 +3,7 @@ Welcome to my wiki!
 My mods include libraries for weather effects and status effects. I'll explain how to use both on this page.
 
 
-### Weathers
+# Weathers
 
 The Weathers library modifies the vanilla SetWeather function to store the weather it applied in a mission variable. It also uses its own logic to make weathers that happen randomly on some islands be created by SetWeather so that the mission variable correctly tracks it.
 
@@ -29,7 +29,7 @@ Weathers:ClearWeather() does just that.
 
 
 
-### Status
+# Status
 
 The Status library adds various status effect to the game, inspired by Pokemon and various RPG.
 
