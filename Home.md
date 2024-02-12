@@ -62,7 +62,8 @@ Use the Apply[status name] function. Different functions take different argument
 - ApplyConfusion(id, turns): turns determines the number of turns the effect lasts. Default is 1.
 - ApplyLeechSeed(id, source): source is the ID of the pawn that will be healed when this unit is drained.
 - ApplyPoison(id, initialAmount, overwrite): initialAmount is the damage dealt the first time poison triggers, default is 1. If overwrite is falsey, it won't overwrite the current amount of poison if this unit is already poison, default is nil.
-- ApplySleep(id, turns, addTurns): turns determines the number of turns the effect lasts, default is 1. If addTurns is truthy, will add turns to the current turns of sleep if the target pawn is already asleep, default is nil.
+- ApplySleep(id, turns, addTurns): turns determines the number of turns the effect lasts, default is 1. If addTurns is truthy, will add turns to the current turns of sleep if the target pawn is already asleep, default is nil. 
+Sleep will apply, if it exists, the pawn's custom sleep animation, which should be named "MyPawn_sleep", otherwise it will apply a basic custom anim like other status effects. Sleep can manage a second sleep animation for the same pawn, which should be named "MyPawn_special_sleep". This lets you do skills that cause a "recharging" animation that works like sleep, yet won't be used by other moves that would put the pawn to sleep.
 - ApplyRegen(id, amount): amount is the amount of healing done every turn. Default is 1.
 - ApplyRoots(id, amount): amount is the amount of damage done every turn. Can be negative, in which case it heals. Default is 0.
 - ApplyVirus(id): no other arguments.
