@@ -35,7 +35,7 @@ Weathers:ClearWeather() does just that.
 
 # Status
 
-The Status library adds various status effect to the game, inspired by Pokemon and various RPG.
+The Status library adds various status effects to the game, inspired by Pokemon and various RPG.
 
 ## Which status effects exist?
 
@@ -61,31 +61,33 @@ The Status library adds various status effect to the game, inspired by Pokemon a
 
 ## How do I apply them?
 
-Use the Apply[status name] function. Different functions take different arguments, but the first argument is always the ID of the pawn you want to apply the status to.
-- ApplyAlluring(id, amount): amount determines how much to add to the target score of adjacent tiles. Default is 10.
-- ApplyBlind(id, turns): turns determines the number of turns the effect lasts. Default is 1
-- ApplyBloodthirsty(id, amount): amount determines how much to add to the target score when this unit targets an enemy. Default is 10.
-- ApplyBonded(id): no other arguments. Note this refreshes the status, so it can be triggered twice in one turn.
-- ApplyChill(id, clearQueued): if clearQueued is truthy, it will clear the Vek's queued action. Default is nil (won't happen).
-- ApplyConfusion(id, turns): turns determines the number of turns the effect lasts. Default is 1.
-- ApplyDreadful(id, amount): amount determines how much to add to the target score when a Vek targets this unit. Default is 10.
-- ApplyHemorrhage(id): no other arguments.
-- ApplyLeechSeed(id, source): source is the ID of the pawn that will be healed when this unit is drained.
-- ApplyNecrosis(id): no other arguments.
-- ApplyPoison(id, initialAmount, overwrite): initialAmount is the damage dealt the first time poison triggers, default is 1. If overwrite is falsey, it won't overwrite the current amount of poison if this unit is already poison, default is nil.
-- ApplyPowder(id): no other arguments.
-- ApplyRegen(id, amount): amount is the amount of healing done every turn. Default is 1.
-- ApplyRoots(id, amount): amount is the amount of damage done every turn. Can be negative, in which case it heals. Default is 0.
-- ApplySleep(id, turns, addTurns): turns determines the number of turns the effect lasts, default is 1. If addTurns is truthy, will add turns to the current turns of sleep if the target pawn is already asleep, default is nil. 
+Use the Status.Apply[status name] function. Different functions take different arguments, but the first argument is always the ID of the pawn you want to apply the status to.
+- `ApplyAlluring(id, amount)`: amount determines how much to add to the target score of adjacent tiles. Default is 10.
+- `ApplyBlind(id, turns)`: turns determines the number of turns the effect lasts. Default is 1
+- `ApplyBloodthirsty(id, amount)`: amount determines how much to add to the target score when this unit targets an enemy. Default is 10.
+- `ApplyBonded(id)`: no other arguments. Note this refreshes the status, so it can be triggered twice in one turn.
+- `ApplyChill(id, clearQueued)`: if clearQueued is truthy, it will clear the Vek's queued action. Default is nil (won't happen). Note that, if your script runs through a SpaceDamage that deals damage, it would freeze and immediately break the ice; run it through runLater.
+- `ApplyConfusion(id, turns)`: turns determines the number of turns the effect lasts. Default is 1.
+- `ApplyDreadful(id, amount)`: amount determines how much to add to the target score when a Vek targets this unit. Default is 10.
+- `ApplyHemorrhage(id)`: no other arguments.
+- `ApplyLeechSeed(id, source)`: source is the ID of the pawn that will be healed when this unit is drained.
+- `ApplyNecrosis(id)`: no other arguments.
+- `ApplyPoison(id, initialAmount, overwrite)`: initialAmount is the damage dealt the first time poison triggers, default is 1. If overwrite is falsey, it won't overwrite the current amount of poison if this unit is already poison, default is nil.
+- `ApplyPowder(id)`: no other arguments.
+- `ApplyRegen(id, amount)`: amount is the amount of healing done every turn. Default is 1.
+- `ApplyRoots(id, amount)`: amount is the amount of damage done every turn. Can be negative, in which case it heals. Default is 0.
+- `ApplySleep(id, turns, addTurns)`: turns determines the number of turns the effect lasts, default is 1. If addTurns is truthy, will add turns to the current turns of sleep if the target pawn is already asleep, default is nil. 
 Sleep will apply, if it exists, the pawn's custom sleep animation, which should be named "MyPawn_sleep", otherwise it will apply a basic custom anim like other status effects. Sleep can manage a second sleep animation for the same pawn, which should be named "MyPawn_special_sleep". This lets you do skills that cause a "recharging" animation that works like sleep, yet won't be used by other moves that would put the pawn to sleep.
-- ApplyTargeted(id, amount): amount determines how much to add to the target score when a Vek targets this unit. Default is 10.
-- ApplyVirus(id): no other arguments.
-- ApplyWeaken(id, amount, recoverPerTurn): amount determines the amount of damage to subtract from the Vek's weapons. recoverPerTurn is the amount to recover per turn, can be negative.
+- `ApplyTargeted(id, amount)`: amount determines how much to add to the target score when a Vek targets this unit. Default is 10.
+- `ApplyVirus(id)`: no other arguments.
+- `ApplyWeaken(id, amount, recoverPerTurn)`: amount determines the amount of damage to subtract from the Vek's weapons. recoverPerTurn is the amount to recover per turn, can be negative.
+
+Example: `ret:AddScript(string.format("Status.ApplyBonded(%s)", Board:GetPawn(p2):GetId()))`
 
 ## How do I check for them?
 
-Use the function GetStatus(id, status). To check whether a pawn is asleep, you'd write GetStatus(pawn:GetId(), "Sleep"). This does not return a boolean, but rather the relevant value, if any. For sleep, this returns the number of sleep turns left, for poison the damage poison will deal next turn, and so on.
+Use the function `GetStatus(id, status)`. To check whether a pawn is asleep, you'd write `GetStatus(pawn:GetId(), "Sleep")`. This does not return a boolean, but rather the relevant value, if any. For sleep, this returns the number of sleep turns left, for poison the damage poison will deal next turn, and so on.
 
 ## How do I remove a status effect?
 
-Use the function RemoveStatus(id, status).
+Use the function `RemoveStatus(id, status)`.
