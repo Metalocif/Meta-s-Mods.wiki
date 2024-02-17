@@ -54,7 +54,7 @@ The Status library adds various status effects to the game, inspired by Pokemon 
 
 
 - **Alluring**, which makes Vek want to be adjacent to this pawn.
-- **Blind**, which prevents a Vek from seeing anything past two tiles when considering where to attack.
+- **Blind**, which prevents a Vek from seeing anything past two tiles when considering where to move and attack.
 - **Bloodthirsty**, which makes a Vek prefer attacking units over buildings.
 - **Bonded**, which makes a pawn damage all other bonded units when dealt damage once per turn.
 - **Chill**, which, when applied to a chilled target, freezes it. Removed when the pawn is frozen or on fire.
@@ -79,7 +79,7 @@ Use the Status.Apply[status name] function. Different functions take different a
 - `ApplyBlind(id, turns)`: turns determines the number of turns the effect lasts. Default is 1
 - `ApplyBloodthirsty(id, amount)`: amount determines how much to add to the target score when this unit targets an enemy. Default is 10.
 - `ApplyBonded(id)`: no other arguments. Note this refreshes the status, so it can be triggered twice in one turn.
-- `ApplyChill(id, clearQueued)`: if clearQueued is truthy, it will clear the Vek's queued action. Default is nil (won't happen). Note that, if your script runs through a SpaceDamage that deals damage, it would freeze and immediately break the ice; run it through runLater.
+- `ApplyChill(id, clearQueued)`: if clearQueued is truthy, it will clear the Vek's queued action. Default is nil (won't happen). Note that, if your script runs through a SpaceDamage that deals damage, it would freeze the target before damage is dealt; run it through runLater.
 - `ApplyConfusion(id, turns)`: turns determines the number of turns the effect lasts. Default is 1.
 - `ApplyDreadful(id, amount)`: amount determines how much to add to the target score when a Vek targets this unit. Default is 10.
 - `ApplyHemorrhage(id)`: no other arguments.
