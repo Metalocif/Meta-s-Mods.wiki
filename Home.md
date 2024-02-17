@@ -53,24 +53,24 @@ The Status library adds various status effects to the game, inspired by Pokemon 
 ## Which status effects exist?
 
 
-- Alluring, which makes Vek want to be adjacent to this pawn.
-- Blind, which prevents a Vek from seeing anything past two tiles when considering where to attack.
-- Bloodthirsty, which makes a Vek prefer attacking units over buildings.
-- Bonded, which makes a pawn damage all other bonded units when dealt damage once per turn.
-- Chill, which, when applied to a chilled target, freezes it. Removed when the pawn is frozen or on fire.
-- Confusion, which reverses the scoring function of Vek; they will go for the worst thing (typically attacking allies) instead of the best. Note that extremely bad results (typically stepping on pods) will not be chosen from confusion (it only flips the score if greater than -50).
-- Doomed, which deals damage each turn and turns the pawn's tile into lava when it dies.
-- Dreadful, which prevents Vek from queueing attacks next to this pawn and makes them want to be not adjacent to this pawn.
-- Hemorrhage, which reverses healing and gets removed if the pawn is on fire.
-- Leech Seed, which heals the unit that applied it by 1, draining the unit it is applied to.
-- Necrosis, which prevents a pawn from healing by setting its max health to its current health at the start of each turn.
-- Poison, which deals damage every turn, increasing every turn. Cured by healing any amount of HP greater than 0.
-- Powder, which deals 1 damage to the pawn and adjacent tile if the pawn is on fire.
-- Rooted, which immobilizes the unit and either heals it, damages it, or neither. Roots are removed when the pawn is set on fire.
-- Sleep, which prevents a unit from acting.
-- Targeted, which makes a pawn more interesting to hit for Vek.
-- Virus, which damages a unit by 1 and spreads to adjacent units.
-- Weaken, which weakens the Vek's weapons by a given amount. A secondary amount can be used to change the amount of weakening over time, letting you create "-5 damage next turn", "-2 damage forever", "-3 damage, gradually recover", "-1 damage, gradually worsen" with the same function.
+- **Alluring**, which makes Vek want to be adjacent to this pawn.
+- **Blind**, which prevents a Vek from seeing anything past two tiles when considering where to attack.
+- **Bloodthirsty**, which makes a Vek prefer attacking units over buildings.
+- **Bonded**, which makes a pawn damage all other bonded units when dealt damage once per turn.
+- **Chill**, which, when applied to a chilled target, freezes it. Removed when the pawn is frozen or on fire.
+- **Confusion**, which reverses the scoring function of Vek; they will go for the worst thing (typically attacking allies) instead of the best. Note that extremely bad results (typically stepping on pods) will not be chosen from confusion (it only flips the score if greater than -50).
+- **Doomed**, which deals damage each turn and turns the pawn's tile into lava when it dies.
+- **Dreadful**, which prevents Vek from queueing attacks next to this pawn and makes them want to be not adjacent to this pawn.
+- **Hemorrhage**, which reverses healing and gets removed if the pawn is on fire.
+- **Leech Seed**, which heals the unit that applied it by 1, draining the unit it is applied to.
+- **Necrosis**, which prevents a pawn from healing by setting its max health to its current health at the start of each turn.
+- **Poison**, which deals damage every turn, increasing every turn. Cured by healing any amount of HP greater than 0.
+- **Powder**, which deals 1 damage to the pawn and adjacent tile if the pawn is on fire.
+- **Rooted**, which immobilizes the unit and either heals it, damages it, or neither. Roots are removed when the pawn is set on fire.
+- **Sleep**, which prevents a unit from acting.
+- **Targeted**, which makes a pawn more interesting to hit for Vek.
+- **Virus**, which damages a unit by 1 and spreads to adjacent units.
+- **Weaken**, which weakens the Vek's weapons by a given amount. A secondary amount can be used to change the amount of weakening over time, letting you create "-5 damage next turn", "-2 damage forever", "-3 damage, gradually recover", "-1 damage, gradually worsen" with the same function.
 
 ## How do I apply them?
 
