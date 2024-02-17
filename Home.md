@@ -66,7 +66,7 @@ The Status library adds various status effects to the game, inspired by Pokemon 
 - Necrosis, which prevents a pawn from healing by setting its max health to its current health at the start of each turn.
 - Poison, which deals damage every turn, increasing every turn. Cured by healing any amount of HP greater than 0.
 - Powder, which deals 1 damage to the pawn and adjacent tile if the pawn is on fire.
-- Roots, which immobilizes the unit and either heals it, damages it, or neither. Roots are removed when the pawn is set on fire.
+- Rooted, which immobilizes the unit and either heals it, damages it, or neither. Roots are removed when the pawn is set on fire.
 - Sleep, which prevents a unit from acting.
 - Targeted, which makes a pawn more interesting to hit for Vek.
 - Virus, which damages a unit by 1 and spreads to adjacent units.
@@ -88,7 +88,7 @@ Use the Status.Apply[status name] function. Different functions take different a
 - `ApplyPoison(id, initialAmount, overwrite)`: initialAmount is the damage dealt the first time poison triggers, default is 1. If overwrite is falsey, it won't overwrite the current amount of poison if this unit is already poison, default is nil.
 - `ApplyPowder(id)`: no other arguments.
 - `ApplyRegen(id, amount)`: amount is the amount of healing done every turn. Default is 1.
-- `ApplyRoots(id, amount)`: amount is the amount of damage done every turn. Can be negative, in which case it heals. Default is 0.
+- `ApplyRooted(id, amount)`: amount is the amount of damage done every turn. Can be negative, in which case it heals. Default is 0.
 - `ApplySleep(id, turns, addTurns)`: turns determines the number of turns the effect lasts, default is 1. If addTurns is truthy, will add turns to the current turns of sleep if the target pawn is already asleep, default is nil. 
 Sleep will apply, if it exists, the pawn's custom sleep animation, which should be named "MyPawn_sleep", otherwise it will apply a basic custom anim like other status effects. Sleep can manage a second sleep animation for the same pawn, which should be named "MyPawn_special_sleep". This lets you do skills that cause a "recharging" animation that works like sleep, yet won't be used by other moves that would put the pawn to sleep.
 - `ApplyTargeted(id, amount)`: amount determines how much to add to the target score when a Vek targets this unit. Default is 10.
