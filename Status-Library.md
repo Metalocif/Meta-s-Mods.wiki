@@ -3,6 +3,8 @@
 
 The Status library adds various status effects to the game, inspired by Pokemon, EBF, and various RPG.
 
+&nbsp;
+
 ## Which status effects exist?
 
 
@@ -27,6 +29,8 @@ The Status library adds various status effects to the game, inspired by Pokemon,
 - **Virus**, which damages a unit by 1 and spreads to adjacent units.
 - **Weaken**, which weakens the Vek's weapons by a given amount. A secondary amount can be used to change the amount of weakening over time, letting you create "-5 damage next turn", "-2 damage forever", "-3 damage, gradually recover", "-1 damage, gradually worsen" with the same function.
 - **Wet**, which cancels out fire and the Powder status. Wet + Chill also freeze. Cancelled by Dry and the Sun weather.
+
+&nbsp;
 
 ## How do I apply them?
 
@@ -57,13 +61,19 @@ Sleep will apply, if it exists, the pawn's custom sleep animation, which should 
 
 Example: `ret:AddScript(string.format("Status.ApplyBonded(%s)", Board:GetPawn(p2):GetId()))`
 
+&nbsp;
+
 ## How do I check for them?
 
 Use the function `GetStatus(id, status)`. To check whether a pawn is asleep, you'd write `GetStatus(pawn:GetId(), "Sleep")`. This does not return a boolean, but rather the relevant value, if any. For sleep, this returns the number of sleep turns left, for poison the damage poison will deal next turn, and so on.
 
+&nbsp;
+
 ## How do I remove a status effect?
 
 Use the function `RemoveStatus(id, status)`.
+
+&nbsp;
 
 ## Any other miscellaneous functions?
 
