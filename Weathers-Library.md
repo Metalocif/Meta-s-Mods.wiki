@@ -3,6 +3,8 @@
 
 The Weathers library modifies the vanilla SetWeather function to store the weather it applied in a mission variable. It also uses its own logic to make weathers that happen randomly on some islands be created by SetWeather so that the mission variable correctly tracks it.
 
+&nbsp;
+
 ## Which weathers exist?
 - **Sun**, which makes applying fire cause 1 damage instantly.
 - **Rain**/**Acid Rain**, which work the same with different graphics; they turn fire into smoke.
@@ -12,11 +14,17 @@ The Weathers library modifies the vanilla SetWeather function to store the weath
 - **Fog**, which applies Blind to pawns.
 - **Smog**, which applies Poison to pawns.
 
+&nbsp;
+
 ## How to check which weather is ongoing?
 `GetCurrentMission().WeatherLoc1` and `GetCurrentMission().WeatherLoc2` are the starting and ending locations of the weather.
 
+&nbsp;
+
 ## How to check which tiles are affected by the current weather?
 `GetCurrentMission().Weather` returns the current weather.
+
+&nbsp;
 
 ## How to set a weather?
 `Weathers.AddWeather(weather, intensity, startLoc, endLoc)` adds a weather.
@@ -26,8 +34,12 @@ If you omit the last two arguments, the weather will affect the entire board; ot
 The Sun weather always affects the entire board.
 To make a weapon's skill effect change the weather, run this function through a script: `ret:AddScript(string.format("Weathers.AddWeather(%q, %s)", "Sandstorm", 2))`.
 
+&nbsp;
+
 ## How to clear the current weather?
 `Weathers.ClearWeather()` does just that.
+
+&nbsp;
 
 ## Function In Weather
 
