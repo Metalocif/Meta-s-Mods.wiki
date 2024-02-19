@@ -45,7 +45,7 @@ Use the Status.Apply[status name] function. Different functions take different a
 - `ApplyDreadful(id, amount)`: amount determines how much to add to the target score when a Vek targets this unit. Default is 10.
 - `ApplyDry(id)`: no other arguments.
 - `ApplyHemorrhage(id)`: no other arguments.
-- `ApplyLeechSeed(id, source)`: source is the ID of the pawn that will be healed when this unit is drained.
+- `ApplyLeechSeed(id, source)`: source is the ID of the pawn that will be healed when this unit is drained. Defaults to the ID of Pawn, the currently highlighted pawn.
 - `ApplyNecrosis(id)`: no other arguments.
 - `ApplyPoison(id, initialAmount, overwrite)`: initialAmount is the damage dealt the first time poison triggers, default is 1. If overwrite is falsey, it won't overwrite the current amount of poison if this unit is already poison, default is nil.
 - `ApplyPowder(id)`: no other arguments.
