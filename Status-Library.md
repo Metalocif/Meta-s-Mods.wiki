@@ -64,3 +64,11 @@ Use the function `GetStatus(id, status)`. To check whether a pawn is asleep, you
 ## How do I remove a status effect?
 
 Use the function `RemoveStatus(id, status)`.
+
+## Any other miscellaneous functions?
+
+`TriggerPoison(id, noIncrease)` triggers the poison status on the pawn. If `noIncrease` is truthy, it deals damage equal to the poison amount; if not (the default), it also increases the poison amount by 1.
+
+`List()` returns the list of all status in this mod, which lets you easily iterate on the tables: `for _, status in Status.List() do mission[status.."Table"][id] = ...`
+
+`Count(id)` returns the number of status from this library on the pawn.
