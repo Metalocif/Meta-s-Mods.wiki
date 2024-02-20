@@ -3,6 +3,8 @@
 
 The Status library adds various status effects to the game, inspired by Pokemon, EBF, and various RPG.
 
+To use this library in your mod, write `require(mod_loader.mods[modApi.currentMod].scriptPath .."libs/status")`. You should not assign the result of that `require` function to a variable.
+
 &nbsp;
 
 ## Which status effects exist?
