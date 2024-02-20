@@ -33,6 +33,7 @@ The Weathers library modifies the vanilla SetWeather function to store the weath
 If you omit the last two arguments, the weather will affect the entire board; otherwise, it will be limited to that range, which should be square (otherwise graphics will be ugly).  
 The Sun weather always affects the entire board.  
 To make a weapon's skill effect change the weather, run this function through a script: `ret:AddScript(string.format("Weathers.AddWeather(%q, %s)", "Sandstorm", 2))`.  
+Outside of a script, you could write `Weathers.AddWeather("Rain", 3)` to add rain to the entire board.  
 
 &nbsp;
 
