@@ -3,6 +3,8 @@
 
 The Weathers library modifies the vanilla SetWeather function to store the weather it applied in a mission variable. It also uses its own logic to make weathers that happen randomly on some islands be created by SetWeather so that the mission variable correctly tracks it.
 
+To use this library in your mod, write `require(mod_loader.mods[modApi.currentMod].scriptPath .."libs/weathers")`. You should not assign the result of that `require` function to a variable.
+
 &nbsp;
 
 ## Which weathers exist?
