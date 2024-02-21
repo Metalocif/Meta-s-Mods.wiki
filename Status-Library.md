@@ -20,6 +20,7 @@ To use this library in your mod, write `require(mod_loader.mods[modApi.currentMo
 - **Dreadful**, which prevents Vek from queueing attacks next to this pawn and makes them want to be not adjacent to this pawn.
 - **Dry**, which makes a unit take 1 damage when Fire is applied to it. Cancels out Wet. Cancelled by the Rain weather.
 - **Hemorrhage**, which reverses healing and gets removed if the pawn is on fire.
+- **Infested**, which causes the pawn to die after a certain number of turns. Removed by damage, fire, and acid.
 - **Leech Seed**, which heals the unit that applied it by 1, draining the unit it is applied to.
 - **Necrosis**, which prevents a pawn from healing by setting its max health to its current health at the start of each turn.
 - **Poison**, which deals damage every turn, increasing every turn. Cured by healing any amount of HP greater than 0.
@@ -47,6 +48,7 @@ Use the Status.Apply[status name] function. Different functions take different a
 - `ApplyDreadful(id, amount)`: amount determines how much to add to the target score when a Vek targets this unit. Default is 10.
 - `ApplyDry(id)`: no other arguments.
 - `ApplyHemorrhage(id)`: no other arguments.
+- `ApplyInfested(id, turns)`: turns determines the amount of turns after which the pawn will die. Default is 1.
 - `ApplyLeechSeed(id, source)`: source is the ID of the pawn that will be healed when this unit is drained. Defaults to the ID of Pawn, the currently highlighted pawn.
 - `ApplyNecrosis(id)`: no other arguments.
 - `ApplyPoison(id, initialAmount, overwrite)`: initialAmount is the damage dealt the first time poison triggers, default is 1. If overwrite is falsey, it won't overwrite the current amount of poison if this unit is already poison, default is nil.
