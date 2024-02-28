@@ -19,19 +19,20 @@ To use this library in your mod, write `require(mod_loader.mods[modApi.currentMo
 - **Doomed**, which deals damage each turn and turns the pawn's tile into lava when it dies.
 - **Dreadful**, which prevents Vek from queueing attacks next to this pawn and makes them want to be not adjacent to this pawn.
 - **Dry**, which makes a unit take 1 damage when Fire is applied to it. Cancels out Wet. Cancelled by the Rain weather.
-- **Hemorrhage**, which reverses healing and gets removed if the pawn is on fire.
+- **Glory**, which makes a mech's weapons fully upgraded and a Vek's weapons the boss version.
+- **Hemorrhage**, which reverses healing. Removed by fire.
 - **Infested**, which causes the pawn to die after a certain number of turns. Removed by damage, fire, and acid.
-- **Leech Seed**, which heals the unit that applied it by 1, draining the unit it is applied to.
+- **Leech Seed**, which heals the unit that applied it by 1, draining the unit it is applied to. Removed by fire.
 - **Necrosis**, which prevents a pawn from healing by setting its max health to its current health at the start of each turn.
-- **Poison**, which deals damage every turn, increasing every turn. Cured by healing any amount of HP greater than 0.
 - **Powder**, which deals 1 damage to the pawn and adjacent tile if the pawn is on fire.
-- **Rooted**, which immobilizes the unit and either heals it, damages it, or neither. Roots are removed when the pawn is set on fire.
+- **Rooted**, which immobilizes the unit and either heals it, damages it, or neither. Removed by fire.
 - **Shatterburst**, which frees a frozen unit by damaging adjacent tiles.
-- **Sleep**, which prevents a unit from acting.
+- **Shocked**, which causes the unit to flip its attack direction when damaged, and clears queued actions if applied a second time.
+- **Sleep**, which prevents a unit from acting. Removed when the unit takes damage.
 - **Targeted**, which makes a pawn more interesting to hit for Vek.
-- **Virus**, which damages a unit by 1 and spreads to adjacent units.
+- **Toxin**, which damages a unit for its missing health after enemy actions; if this kills, it spreads to adjacent units. Removed by acid.
 - **Weaken**, which weakens the Vek's weapons by a given amount. A secondary amount can be used to change the amount of weakening over time, letting you create "-5 damage next turn", "-2 damage forever", "-3 damage, gradually recover", "-1 damage, gradually worsen" with the same function.
-- **Wet**, which cancels out fire and the Powder status. Wet + Chill also freeze. Cancelled by Dry and the Sun weather.
+- **Wet**, which cancels out fire and the Powder status. Wet + Chill also freezes. Wet + Shocked clears queued actions. Cancelled by Dry and the Sun weather.
 
 &nbsp;
 
@@ -47,19 +48,20 @@ Use the Status.Apply[status name] function. Different functions take different a
 - `ApplyDoomed(id)`: no other arguments.
 - `ApplyDreadful(id, amount)`: amount determines how much to add to the target score when a Vek targets this unit. Default is 10.
 - `ApplyDry(id)`: no other arguments.
+- `ApplyGlory(id, turns)`: turns determines the number of turns the effect lasts. Default is 1.
 - `ApplyHemorrhage(id)`: no other arguments.
 - `ApplyInfested(id, turns)`: turns determines the amount of turns after which the pawn will die. Default is 1.
 - `ApplyLeechSeed(id, source)`: source is the ID of the pawn that will be healed when this unit is drained. Defaults to the ID of Pawn, the currently highlighted pawn.
 - `ApplyNecrosis(id)`: no other arguments.
-- `ApplyPoison(id, initialAmount, overwrite)`: initialAmount is the damage dealt the first time poison triggers, default is 1. If overwrite is falsey, it won't overwrite the current amount of poison if this unit is already poison, default is nil.
 - `ApplyPowder(id)`: no other arguments.
 - `ApplyRegen(id, amount)`: amount is the amount of healing done every turn. Default is 1.
 - `ApplyRooted(id, amount)`: amount is the amount of damage done every turn. Can be negative, in which case it heals. Default is 0.
 - `ApplyShatterburst(id)`: no other arguments.
+- `ApplyShocked(id)`: no other arguments.
 - `ApplySleep(id, turns, addTurns)`: turns determines the number of turns the effect lasts, default is 1. If addTurns is truthy, will add turns to the current turns of sleep if the target pawn is already asleep, default is nil. 
 Sleep will apply, if it exists, the pawn's custom sleep animation, which should be named "MyPawn_sleep", otherwise it will apply a basic custom anim like other status effects. Sleep can manage a second sleep animation for the same pawn, which should be named "MyPawn_special_sleep". This lets you do skills that cause a "recharging" animation that works like sleep, yet won't be used by other moves that would put the pawn to sleep.
 - `ApplyTargeted(id, amount)`: amount determines how much to add to the target score when a Vek targets this unit. Default is 10.
-- `ApplyVirus(id)`: no other arguments.
+- `ApplyToxin(id)`: no other arguments.
 - `ApplyWeaken(id, amount, recoverPerTurn)`: amount determines the amount of damage to subtract from the Vek's weapons. recoverPerTurn is the amount to recover per turn, can be negative.
 - `ApplyWet(id)`: no other arguments.
 
@@ -80,8 +82,6 @@ Use the function `RemoveStatus(id, status)`.
 &nbsp;
 
 ## Any other miscellaneous functions?
-
-`TriggerPoison(id, noIncrease)` triggers the poison status on the pawn. If `noIncrease` is truthy, it deals damage equal to the poison amount; if not (the default), it also increases the poison amount by 1.
 
 `List()` returns the list of all status in this mod, which lets you easily iterate on the tables: `for _, status in Status.List() do mission[status.."Table"][id] = ...`
 
