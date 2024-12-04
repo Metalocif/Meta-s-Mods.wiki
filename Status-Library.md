@@ -25,6 +25,7 @@ To use this library in your mod, write `require(mod_loader.mods[modApi.currentMo
 - **Leech Seed**, which heals the unit that applied it by 1, draining the unit it is applied to. Removed by fire.
 - **Necrosis**, which prevents a pawn from healing by setting its max health to its current health at the start of each turn.
 - **Powder**, which deals 1 damage to the pawn and adjacent tile if the pawn is on fire.
+- **Reactive**, which removes acid and smokes adjacent tiles if the pawn has acid.
 - **Rooted**, which immobilizes the unit and either heals it, damages it, or neither. Removed by fire.
 - **Shatterburst**, which frees a frozen unit by damaging adjacent tiles.
 - **Shocked**, which causes the unit to flip its attack direction when damaged, and clears queued actions if applied a second time.
@@ -54,6 +55,7 @@ Use the Status.Apply[status name] function. Different functions take different a
 - `ApplyLeechSeed(id, source)`: source is the ID of the pawn that will be healed when this unit is drained. Defaults to the ID of Pawn, the currently highlighted pawn.
 - `ApplyNecrosis(id)`: no other arguments.
 - `ApplyPowder(id)`: no other arguments.
+- `ApplyReactive(id)`: no other arguments.
 - `ApplyRegen(id, amount)`: amount is the amount of healing done every turn. Default is 1.
 - `ApplyRooted(id, amount)`: amount is the amount of damage done every turn. Can be negative, in which case it heals. Default is 0.
 - `ApplyShatterburst(id)`: no other arguments.
