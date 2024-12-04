@@ -59,7 +59,7 @@ Use the Status.Apply[status name] function. Different functions take different a
 - `ApplyRegen(id, amount)`: amount is the amount of healing done every turn. Default is 1.
 - `ApplyRooted(id, amount)`: amount is the amount of damage done every turn. Can be negative, in which case it heals. Default is 0.
 - `ApplyShatterburst(id)`: no other arguments.
-- `ApplyShocked(id)`: no other arguments.
+- `ApplyShocked(id, doFirstFlip)`: if applying Shocked with a weapon that deals damage, you want doFirstFlip to be falsy, otherwise you want it to be truthy.
 - `ApplySleep(id, turns, addTurns)`: turns determines the number of turns the effect lasts, default is 1. If addTurns is truthy, will add turns to the current turns of sleep if the target pawn is already asleep, default is nil. 
 Sleep will apply, if it exists, the pawn's custom sleep animation, which should be named "MyPawn_sleep", otherwise it will apply a basic custom anim like other status effects. Sleep can manage a second sleep animation for the same pawn, which should be named "MyPawn_special_sleep". This lets you do skills that cause a "recharging" animation that works like sleep, yet won't be used by other moves that would put the pawn to sleep.
 - `ApplyTargeted(id, amount)`: amount determines how much to add to the target score when a Vek targets this unit. Default is 10.
