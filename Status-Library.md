@@ -95,10 +95,8 @@ The Apply functions will look for a pawn table's field named [StatusName]Immune 
 
 Use the CustomAnim library's event. You can use this to make passive weapons that trigger when a status is applied.
 
-`local function onPawnAnimationAdded(pawnId, animId, suffix)
-
+```lua
+local function onPawnAnimationAdded(pawnId, animId, suffix)
     if animId == "StatusWet" then LOG(Board:GetPawn(pawnId):GetMechName().." is wet.") end
-
 end
-
-CustomAnim.events.onPawnAnimationAdded:subscribe(onPawnAnimationAdded)`
+CustomAnim.events.onPawnAnimationAdded:subscribe(onPawnAnimationAdded)
