@@ -88,3 +88,14 @@ Use the function `RemoveStatus(id, status)`.
 `List()` returns the list of all status in this mod, which lets you easily iterate on the tables: `for _, status in Status.List() do mission[status.."Table"][id] = ...`
 
 `Count(id)` returns the number of status from this library on the pawn.
+
+The Apply functions will look for a pawn table's field named [StatusName]Immune on application. If you apply Sleep to a pawn and its table has a truthy value for SleepImmune, the pawn will not fall asleep.
+
+## Hook/Event?
+
+Use the CustomAnim library's event. You can use this to make passive weapons that trigger when a status is applied.
+
+`local function onPawnAnimationAdded(pawnId, animId, suffix)
+    if animId == "StatusWet" then LOG(Board:GetPawn(pawnId):GetMechName().." is wet.") end
+end
+CustomAnim.events.onPawnAnimationAdded:subscribe(onPawnAnimationAdded)`
