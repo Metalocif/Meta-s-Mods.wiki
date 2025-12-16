@@ -46,7 +46,7 @@ Use the Status.Apply[status name] function. Different functions take different a
 - `ApplyBonded(id)`: no other arguments. Note this refreshes the status, so it can be triggered twice in one turn.
 - `ApplyChill(id, clearQueued)`: if clearQueued is truthy, it will clear the Vek's queued action. Default is nil (won't happen). Note that, if your script runs through a SpaceDamage that deals damage, it would freeze the target before damage is dealt; run it through runLater.
 - `ApplyConfusion(id, turns)`: turns determines the number of turns the effect lasts. Default is 1.
-- `ApplyDoomed(id)`: no other arguments.
+- `ApplyDoomed(id, source, amount)`: source is the id of the pawn that must be killed to remove the Doomed status, defaulting to -1 (no pawn). amount is the amount of damage dealt per turn, defaulting to 1.
 - `ApplyDreadful(id, amount)`: amount determines how much to add to the target score when a Vek targets this unit. Default is 10.
 - `ApplyDry(id)`: no other arguments.
 - `ApplyGlory(id, turns)`: turns determines the number of turns the effect lasts. Default is 1.
