@@ -73,7 +73,7 @@ Example: `ret:AddScript(string.format("Status.ApplyBonded(%s)", Board:GetPawn(p2
 
 ## How do I check for them?
 
-Use the function `GetStatus(id, status)`. To check whether a pawn is asleep, you'd write `GetStatus(pawn:GetId(), "Sleep")`. This does not return a boolean, but rather the relevant value, if any. For sleep, this returns the number of sleep turns left, for poison the damage poison will deal next turn, and so on.
+Use the function `GetStatus(id, status)`. To check whether a pawn is asleep, you'd write `GetStatus(pawn:GetId(), "Sleep")`. This does not return a boolean, but rather the relevant value, if any. For sleep, this returns the number of sleep turns left, for rooted the damage taken every turn, and so on.
 
 &nbsp;
 
