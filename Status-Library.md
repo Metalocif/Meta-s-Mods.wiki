@@ -85,11 +85,13 @@ Use the function `RemoveStatus(id, status)`.
 
 ## Any other miscellaneous functions?
 
-`List()` returns the list of all status in this mod, which lets you easily iterate on the tables: `for _, status in Status.List() do mission[status.."Table"][id] = ...`
+`List()` returns the list of all status in this mod, which lets you easily iterate on the tables: `for _, status in Status.List() do mission[status.."Table"][id] = ...`. Also takes as argument a pawn's ID. If provided, it will list all status on that pawn.
 
 `Count(id)` returns the number of status from this library on the pawn.
 
-The Apply functions will look for a pawn table's field named [StatusName]Immune on application. If you apply Sleep to a pawn and its table has a truthy value for SleepImmune, the pawn will not fall asleep.
+The Apply functions will look for a pawn table's field named [StatusName]Immune on application. If you apply Sleep to a pawn and its table has a truthy value for SleepImmune, the pawn will not fall asleep. If the pawn is a mech and its pilot's table has a field named [StatusName]Immune, same result.
+
+`IsImmuneTo(pawn, status)` returns whether a given pawn is immune to a status.
 
 ## Hook/Event?
 
