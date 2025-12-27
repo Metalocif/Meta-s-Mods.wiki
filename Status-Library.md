@@ -93,6 +93,8 @@ The Apply functions will look for a pawn table's field named [StatusName]Immune 
 
 `IsImmuneTo(pawn, status)` returns whether a given pawn is immune to a status.
 
+`Overheal(id, amount)` will heal a pawn with the given id by that amount. If the healing would exceed the pawn's max health, they gain max health instead. This is reapplied through hooks when necessary (often).
+
 ## Hook/Event?
 
 Use the CustomAnim library's event. You can use this to make passive weapons that trigger when a status is applied.
