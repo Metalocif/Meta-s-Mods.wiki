@@ -23,11 +23,12 @@ To use this library in your mod, write `require(mod_loader.mods[modApi.currentMo
 
 
 - **Alluring**, which makes Vek want to be adjacent to this pawn.
-- **Blind**, which prevents a Vek from seeing anything past two tiles when considering where to move and attack.
+- **Blind**, which prevents a Vek from seeing anything past two tiles when considering where to move and attack. Blind mechs cannot target tiles more than two tiles away from them.
 - **Bloodthirsty**, which makes a Vek prefer attacking units over buildings.
 - **Bonded**, which makes a pawn damage all other bonded units when dealt damage once per turn.
 - **Chill**, which, when applied to a chilled target, freezes it. Removed when the pawn is frozen or on fire.
 - **Confusion**, which reverses the scoring function of Vek; they will go for the worst thing (typically attacking allies) instead of the best. Note that extremely bad results (typically stepping on pods) will not be chosen from confusion (it only flips the score if greater than -50). On a mech, they will move to a random destination at the start of the player's turn.
+- **Dodge**, which can only be applied to Vek. Stacks up to thrice. A Vek with Dodge will leap/walk/burrow/teleport out of the way of incoming attacks.
 - **Doomed**, which deals damage each turn and turns the pawn's tile into lava when it dies.
 - **Dreadful**, which prevents Vek from queueing attacks next to this pawn and makes them want to be not adjacent to this pawn.
 - **Dry**, which makes a unit take 1 damage when Fire is applied to it. Cancels out Wet. Cancelled by the Rain weather.
