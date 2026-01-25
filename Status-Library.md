@@ -7,6 +7,18 @@ To use this library in your mod, write `require(mod_loader.mods[modApi.currentMo
 
 &nbsp;
 
+## Version 2.0 (25/01/2026)
+
+- Thanks to the magic of metatables, status effects interactions are all implemented in one place, preview icons display automatically, and syntax is much simpler! Make sure to use it.
+- The new syntax is damage.iStatus = EFFECT_CREATE / EFFECT_REMOVE, the same way you would use a vanilla status effect. However, because some status effects are not simple booleans (eg. Sleep takes as argument a number of turns), you need to use different values for several status effects. Essentially, boolean effects use this syntax, status effects that take one value use this value (and are removed by assigning 0 to the iStatus field), and status effects that take two values or more take a table.
+- To apply something simple like Toxin, you'd write damage.iToxin = EFFECT_CREATE; to remove toxin, you'd write damage.iToxin = EFFECT_REMOVE.
+- To apply something less simple like Targeted, you'd write damage.iTargeted = value; to remove it, the value would be <= 0.
+- To apply something with several arguments like Weaken, you'd write damage.iWeaken = {amount = 2, recoverPerTurn = 1}. However, you can also write damage.iWeaken = 1 (in which case amount is 1 and recoverPerTurn defaults to 0).
+- **Note that the metatable magic overwrites the SpaceDamage's sScript and sImageMark fields, so don't use those.**
+
+
+&nbsp;
+
 ## Which status effects exist?
 
 
