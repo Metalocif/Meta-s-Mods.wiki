@@ -39,11 +39,13 @@ To use this library in your mod, write `require(mod_loader.mods[modApi.currentMo
 - **Necrosis**, which prevents a pawn from healing by setting its max health to its current health at the start of each turn.
 - **Powder**, which deals 1 damage to the pawn and adjacent tile if the pawn is on fire.
 - **Reactive**, which removes acid and smokes adjacent tiles if the pawn has acid.
+- **Repulsive**, which pushes adjacent tiles when dealt damage.
 - **Rooted**, which immobilizes the unit and either heals it, damages it, or neither. Removed by fire.
 - **Shatterburst**, which frees a frozen unit by damaging adjacent tiles.
 - **Shocked**, which causes the unit to flip its attack direction when damaged, and clears queued actions if applied a second time.
 - **Sleep**, which prevents a unit from acting. Removed when the unit takes damage.
 - **Targeted**, which makes a pawn more interesting to hit for Vek.
+- **Tough**, which stores damage dealt above a threshold. Pre-environment, heal for all damage stored.
 - **Toxin**, which damages a unit for its missing health after enemy actions; if this kills, it spreads to adjacent units. Removed by acid.
 - **Weaken**, which weakens the Vek's weapons by a given amount. A secondary amount can be used to change the amount of weakening over time, letting you create "-5 damage next turn", "-2 damage forever", "-3 damage, gradually recover", "-1 damage, gradually worsen" with the same function.
 - **Wet**, which cancels out fire and the Powder status. Wet + Chill also freezes. Wet + Shocked clears queued actions. Cancelled by Dry and the Sun weather.
@@ -59,8 +61,9 @@ Use the Status.Apply[status name] function. Different functions take different a
 - `ApplyBonded(id)`: no other arguments. Note this refreshes the status, so it can be triggered twice in one turn.
 - `ApplyChill(id, clearQueued)`: if clearQueued is truthy, it will clear the Vek's queued action. Default is nil (won't happen). Note that, if your script runs through a SpaceDamage that deals damage, it would freeze the target before damage is dealt; run it through runLater.
 - `ApplyConfusion(id, turns)`: turns determines the number of turns the effect lasts. Default is 1.
+- `ApplyDodge(id, amount, distance, movementType, smart)`: amount is the distance a dodge can cover. Default is 1, max 3. Movement type is either Walk, Leap, Burrow, or Teleport, defaulting to Walk. Smart is a boolean which determines whether the pawn will try to move to a tile where their queued attack is still useful.
 - `ApplyDoomed(id, source, amount)`: source is the id of the pawn that must be killed to remove the Doomed status, defaulting to -1 (no pawn). amount is the amount of damage dealt per turn, defaulting to 1.
-- `ApplyDreadful(id, amount)`: amount determines how much to add to the target score when a Vek targets this unit. Default is 10.
+- `ApplyDreadful(id, amount)`: amount determines how much to add to the target score of adjacent tiles. Default is -10.
 - `ApplyDry(id)`: no other arguments.
 - `ApplyGlory(id, turns)`: turns determines the number of turns the effect lasts. Default is 1.
 - `ApplyHemorrhage(id)`: no other arguments.
@@ -70,12 +73,13 @@ Use the Status.Apply[status name] function. Different functions take different a
 - `ApplyPowder(id)`: no other arguments.
 - `ApplyReactive(id)`: no other arguments.
 - `ApplyRegen(id, amount)`: amount is the amount of healing done every turn. Default is 1.
-- `ApplyRooted(id, amount)`: amount is the amount of damage done every turn. Can be negative, in which case it heals. Default is 0.
+- `ApplyRooted(id, amount)`: amount is the amount of damage done every turn. Can be negative, in which case it heals, or can be 0. Default is 0.
 - `ApplyShatterburst(id)`: no other arguments.
 - `ApplyShocked(id, doFirstFlip)`: if applying Shocked with a weapon that deals damage, you want doFirstFlip to be falsy, otherwise you want it to be truthy.
 - `ApplySleep(id, turns, addTurns)`: turns determines the number of turns the effect lasts, default is 1. If addTurns is truthy, will add turns to the current turns of sleep if the target pawn is already asleep, default is nil. 
 Sleep will apply, if it exists, the pawn's custom sleep animation, which should be named "MyPawn_sleep", otherwise it will apply a basic custom anim like other status effects. Sleep can manage a second sleep animation for the same pawn, which should be named "MyPawn_special_sleep". This lets you do skills that cause a "recharging" animation that works like sleep, yet won't be used by other moves that would put the pawn to sleep.
 - `ApplyTargeted(id, amount)`: amount determines how much to add to the target score when a Vek targets this unit. Default is 10.
+- `ApplyTough(id, threshold)`: threshold is the amount above which damage dealt is stored. If threshold is 2 and the Tough pawn receives 5 damage, they will heal by 3 pre-environment. Default is 1.
 - `ApplyToxin(id)`: no other arguments.
 - `ApplyWeaken(id, amount, recoverPerTurn)`: amount determines the amount of damage to subtract from the Vek's weapons. recoverPerTurn is the amount to recover per turn, can be negative.
 - `ApplyWet(id)`: no other arguments.
