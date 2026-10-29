@@ -42,7 +42,7 @@ To use this library in your mod, write `require(mod_loader.mods[modApi.currentMo
 - **Repulsive**, which pushes adjacent tiles when dealt damage.
 - **Rooted**, which immobilizes the unit and either heals it, damages it, or neither. Removed by fire.
 - **Shatterburst**, which frees a frozen unit by damaging adjacent tiles.
-- **Shocked**, which causes the unit to flip its attack direction when damaged, and clears queued actions if applied a second time.
+- **Shocked**, which causes the unit to flip its attack direction when damaged, and clears queued actions if applied a second time. On a mech, the second application of Shocked causes Sleep for a turn.
 - **Sleep**, which prevents a unit from acting. Removed when the unit takes damage.
 - **Targeted**, which makes a pawn more interesting to hit for Vek.
 - **Tough**, which stores damage dealt above a threshold. Pre-environment, heal for all damage stored.
