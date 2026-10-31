@@ -59,7 +59,7 @@ Use the Status.Apply[status name] function. Different functions take different a
 - `ApplyBlind(id, turns)`: turns determines the number of turns the effect lasts. Default is 1
 - `ApplyBloodthirsty(id, amount)`: amount determines how much to add to the target score when this unit targets an enemy. Default is 10.
 - `ApplyBonded(id)`: no other arguments. Note this refreshes the status, so it can be triggered twice in one turn.
-- `ApplyChill(id, clearQueued)`: if clearQueued is truthy, it will clear the Vek's queued action. Default is nil (won't happen). Note that, if your script runs through a SpaceDamage that deals damage, it would freeze the target before damage is dealt; run it through runLater.
+- `ApplyChill(id, clearQueued)`: if clearQueued is 2, it will clear the Vek's queued action. Default is nil (won't happen). Note that, if your script runs through a SpaceDamage that deals damage, it would freeze the target before damage is dealt; run it through runLater.
 - `ApplyConfusion(id, turns)`: turns determines the number of turns the effect lasts. Default is 1.
 - `ApplyDodge(id, amount, distance, movementType, smart)`: amount is the distance a dodge can cover. Default is 1, max 3. Movement type is either Walk, Leap, Burrow, or Teleport, defaulting to Walk. Smart is a boolean which determines whether the pawn will try to move to a tile where their queued attack is still useful.
 - `ApplyDoomed(id, source, amount)`: source is the id of the pawn that must be killed to remove the Doomed status, defaulting to -1 (no pawn). amount is the amount of damage dealt per turn, defaulting to 1.
