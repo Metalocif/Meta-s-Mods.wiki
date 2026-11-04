@@ -23,6 +23,7 @@ To use this library in your mod, write `require(mod_loader.mods[modApi.currentMo
 
 
 - **Alluring**, which makes Vek want to be adjacent to this pawn.
+- **Amplifier**, which boosts friendly units that get damaged next to this pawn.
 - **Blind**, which prevents a Vek from seeing anything past two tiles when considering where to move and attack. Blind mechs cannot target tiles more than two tiles away from them.
 - **Bloodthirsty**, which makes a Vek prefer attacking units over buildings.
 - **Bonded**, which makes a pawn damage all other bonded units when dealt damage once per turn.
@@ -33,6 +34,7 @@ To use this library in your mod, write `require(mod_loader.mods[modApi.currentMo
 - **Dreadful**, which prevents Vek from queueing attacks next to this pawn and makes them want to be not adjacent to this pawn.
 - **Dry**, which makes a unit take 1 damage when Fire is applied to it. Cancels out Wet. Cancelled by the Rain weather.
 - **Glory**, which makes a mech's weapons fully upgraded and a Vek's weapons the boss version.
+- **Guardian**, which heals friendly units that get damaged next to this pawn.
 - **Hemorrhage**, which reverses healing. Removed by fire.
 - **Infested**, which causes the pawn to die after a certain number of turns. Removed by damage, fire, and acid.
 - **Leech Seed**, which heals the unit that applied it by 1, draining the unit it is applied to. Removed by fire.
@@ -56,7 +58,8 @@ To use this library in your mod, write `require(mod_loader.mods[modApi.currentMo
 
 Use the Status.Apply[status name] function. Different functions take different arguments, but the first argument is always the ID of the pawn you want to apply the status to.
 - `ApplyAlluring(id, amount)`: amount determines how much to add to the target score of adjacent tiles. Default is 10.
-- `ApplyBlind(id, turns)`: turns determines the number of turns the effect lasts. Default is 1
+- `ApplyAmplifier(id, turns)`: turns determines the number of turns the effect lasts. Default is 1.
+- `ApplyBlind(id, turns)`: turns determines the number of turns the effect lasts. Default is 1.
 - `ApplyBloodthirsty(id, amount)`: amount determines how much to add to the target score when this unit targets an enemy. Default is 10.
 - `ApplyBonded(id)`: no other arguments. Note this refreshes the status, so it can be triggered twice in one turn.
 - `ApplyChill(id, clearQueued)`: if clearQueued is 2, it will clear the Vek's queued action. Default is nil (won't happen). Note that, if your script runs through a SpaceDamage that deals damage, it would freeze the target before damage is dealt; run it through runLater.
@@ -66,6 +69,7 @@ Use the Status.Apply[status name] function. Different functions take different a
 - `ApplyDreadful(id, amount)`: amount determines how much to add to the target score of adjacent tiles. Default is -10.
 - `ApplyDry(id)`: no other arguments.
 - `ApplyGlory(id, turns)`: turns determines the number of turns the effect lasts. Default is 1.
+- `ApplyGuardian(id, turns)`: turns determines the number of turns the effect lasts. Default is 1.
 - `ApplyHemorrhage(id)`: no other arguments.
 - `ApplyInfested(id, turns)`: turns determines the amount of turns after which the pawn will die. Default is 1.
 - `ApplyLeechSeed(id, source)`: source is the ID of the pawn that will be healed when this unit is drained. Defaults to the ID of Pawn, the currently highlighted pawn.
