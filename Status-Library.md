@@ -112,7 +112,7 @@ Use the function `RemoveStatus(id, status)`.
 
 The Apply functions will look for a pawn table's field named [StatusName]Immune on application. If you apply Sleep to a pawn and its table has a truthy value for SleepImmune, the pawn will not fall asleep. If the pawn is a mech and its pilot's table has a field named [StatusName]Immune, same result.
 
-`IsImmuneTo(pawn, status)` returns whether a given pawn is immune to a status.
+`IsImmuneTo(pawn, status)` returns whether a given pawn is immune to a status. You can also write `IsImmuneTo(id, status)`, in which case the function will look for a pawn with that id.
 
 `Overheal(id, amount)` will heal a pawn with the given id by that amount. If the healing would exceed the pawn's max health, they gain max health instead. This is reapplied through hooks when necessary (often).
 
