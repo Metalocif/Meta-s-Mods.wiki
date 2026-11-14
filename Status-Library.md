@@ -30,7 +30,7 @@ To use this library in your mod, write `require(mod_loader.mods[modApi.currentMo
 - **Chill**, which, when applied to a chilled target, freezes it. Removed when the pawn is frozen or on fire.
 - **Confusion**, which reverses the scoring function of Vek; they will go for the worst thing (typically attacking allies) instead of the best. Note that extremely bad results (typically stepping on pods) will not be chosen from confusion (it only flips the score if greater than -50). On a mech, they will move to a random destination at the start of the player's turn.
 - **Dodge**, which can only be applied to Vek. Stacks up to thrice. A Vek with Dodge will leap/walk/burrow/teleport out of the way of incoming attacks.
-- **Doomed**, which deals damage each turn and turns the pawn's tile into lava when it dies.
+- **Doom**, which kills the pawn after Vek attacks if HP <= Doom stacks.
 - **Dreadful**, which prevents Vek from queueing attacks next to this pawn and makes them want to be not adjacent to this pawn.
 - **Dry**, which makes a unit take 1 damage when Fire is applied to it. Cancels out Wet. Cancelled by the Rain weather.
 - **Glory**, which makes a mech's weapons fully upgraded and a Vek's weapons the boss version.
@@ -39,6 +39,7 @@ To use this library in your mod, write `require(mod_loader.mods[modApi.currentMo
 - **Infested**, which causes the pawn to die after a certain number of turns. Removed by damage, fire, and acid.
 - **Leech Seed**, which heals the unit that applied it by 1, draining the unit it is applied to. Removed by fire.
 - **Necrosis**, which prevents a pawn from healing by setting its max health to its current health at the start of each turn.
+- **Oppressed**, which damages a pawn each turn and turns their tile to lava on death. Can be removed by killing a source pawn if specified.
 - **Powder**, which deals 1 damage to the pawn and adjacent tile if the pawn is on fire.
 - **Reactive**, which removes acid and smokes adjacent tiles if the pawn has acid.
 - **Repulsive**, which pushes adjacent tiles when dealt damage.
@@ -56,7 +57,10 @@ To use this library in your mod, write `require(mod_loader.mods[modApi.currentMo
 
 ## How do I apply them?
 
-Use the Status.Apply[status name] function. Different functions take different arguments, but the first argument is always the ID of the pawn you want to apply the status to.
+Use the same syntax you would for vanilla status effects: `damage.iChill = EFFECT_CREATE` or `damage.iChill = STATUS_REMOVE`. For status effects that take a single argument besides the pawn's ID, you can replace EFFECT_CREATE with the argument; for instance, `damage.iBlind = 2` applies Blind lasting 2 turns. You can also pass an entire table: `damage.iWeaken = {amount = 2, recoverPerTurn = 1}`.
+
+Alternatively, use the Status.Apply[status name] function. Different functions take different arguments, but the first argument is always the ID of the pawn you want to apply the status to. Status.Apply lets you pass more arguments, but does not automatically add image marks and previews.
+
 - `ApplyAlluring(id, amount)`: amount determines how much to add to the target score of adjacent tiles. Default is 10.
 - `ApplyAmplifier(id, turns)`: turns determines the number of turns the effect lasts. Default is 1.
 - `ApplyBlind(id, turns)`: turns determines the number of turns the effect lasts. Default is 1.
@@ -65,7 +69,7 @@ Use the Status.Apply[status name] function. Different functions take different a
 - `ApplyChill(id, clearQueued)`: if clearQueued is 2, it will clear the Vek's queued action. Default is nil (won't happen). Note that, if your script runs through a SpaceDamage that deals damage, it would freeze the target before damage is dealt; run it through runLater.
 - `ApplyConfusion(id, turns)`: turns determines the number of turns the effect lasts. Default is 1.
 - `ApplyDodge(id, amount, distance, movementType, smart)`: amount is the distance a dodge can cover. Default is 1, max 3. Movement type is either Walk, Leap, Burrow, or Teleport, defaulting to Walk. Smart is a boolean which determines whether the pawn will try to move to a tile where their queued attack is still useful.
-- `ApplyDoomed(id, source, amount)`: source is the id of the pawn that must be killed to remove the Doomed status, defaulting to -1 (no pawn). amount is the amount of damage dealt per turn, defaulting to 1.
+- `ApplyDoom(id, amount)`: amount is the number of Doom stacks. Default is 1.
 - `ApplyDreadful(id, amount)`: amount determines how much to add to the target score of adjacent tiles. Default is -10.
 - `ApplyDry(id)`: no other arguments.
 - `ApplyGlory(id, turns)`: turns determines the number of turns the effect lasts. Default is 1.
@@ -74,6 +78,7 @@ Use the Status.Apply[status name] function. Different functions take different a
 - `ApplyInfested(id, turns)`: turns determines the amount of turns after which the pawn will die. Default is 1.
 - `ApplyLeechSeed(id, source)`: source is the ID of the pawn that will be healed when this unit is drained. Defaults to the ID of Pawn, the currently highlighted pawn.
 - `ApplyNecrosis(id)`: no other arguments.
+- `ApplyOppressed(id, source, amount)`: source is the ID of the pawn that, when killed, clears this status. amount is the damage per turn. Source defaults to -1 (cannot be cleared) and amount to 1.
 - `ApplyPowder(id)`: no other arguments.
 - `ApplyReactive(id)`: no other arguments.
 - `ApplyRegen(id, amount)`: amount is the amount of healing done every turn. Default is 1.
