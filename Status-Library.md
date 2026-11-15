@@ -68,7 +68,7 @@ Alternatively, use the Status.Apply[status name] function. Different functions t
 - `ApplyBonded(id)`: no other arguments. Note this refreshes the status, so it can be triggered twice in one turn.
 - `ApplyChill(id, clearQueued)`: if clearQueued is 2, it will clear the Vek's queued action. Default is nil (won't happen). Note that, if your script runs through a SpaceDamage that deals damage, it would freeze the target before damage is dealt; run it through runLater.
 - `ApplyConfusion(id, turns)`: turns determines the number of turns the effect lasts. Default is 1.
-- `ApplyDodge(id, amount, distance, movementType, smart)`: amount is the distance a dodge can cover. Default is 1, max 3. Movement type is either Walk, Leap, Burrow, or Teleport, defaulting to Walk. Smart is a boolean which determines whether the pawn will try to move to a tile where their queued attack is still useful.
+- `ApplyDodge(id, amount, distance, movementType, smart, onlyIfAligned)`: amount is the distance a dodge can cover. Default is 1, max 3. Movement type is either Walk, Leap, Burrow, or Teleport, defaulting to Walk. Smart is a boolean which determines whether the pawn will try to move to a tile where their queued attack is still useful. OnlyIfAligned, if true, prevents the pawn from dodging attacks from attackers that do not share a row/column with it, and force the dodge to be directly away from the attacker.
 - `ApplyDoom(id, amount)`: amount is the number of Doom stacks. Default is 1.
 - `ApplyDreadful(id, amount)`: amount determines how much to add to the target score of adjacent tiles. Default is -10.
 - `ApplyDry(id)`: no other arguments.
