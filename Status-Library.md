@@ -50,7 +50,7 @@ To use this library in your mod, write `require(mod_loader.mods[modApi.currentMo
 - **Targeted**, which makes a pawn more interesting to hit for Vek.
 - **Tough**, which stores damage dealt above a threshold. Pre-environment, heal for all damage stored.
 - **Toxin**, which damages a unit for its missing health after enemy actions; if this kills, it spreads to adjacent units. Removed by acid.
-- **Weaken**, which weakens the Vek's weapons by a given amount. A secondary amount can be used to change the amount of weakening over time, letting you create "-5 damage next turn", "-2 damage forever", "-3 damage, gradually recover", "-1 damage, gradually worsen" with the same function.
+- **Weaken**, which weakens the Vek's weapons by a given amount. A secondary amount can be used to change the amount of weakening over time, letting you create "-5 damage next turn", "-2 damage forever", "-3 damage, gradually recover", "-1 damage, gradually worsen" with the same function. The last argument lets you make it into a status that prevents a total amount of damage, eg. "prevents the next 5 damage this unit would have dealt".
 - **Wet**, which cancels out fire and the Powder status. Wet + Chill also freezes. Wet + Shocked clears queued actions. Cancelled by Dry and the Sun weather.
 
 &nbsp;
@@ -90,7 +90,7 @@ Sleep will apply, if it exists, the pawn's custom sleep animation, which should 
 - `ApplyTargeted(id, amount)`: amount determines how much to add to the target score when a Vek targets this unit. Default is 10.
 - `ApplyTough(id, threshold)`: threshold is the amount above which damage dealt is stored. If threshold is 2 and the Tough pawn receives 5 damage, they will heal by 3 pre-environment. Default is 1.
 - `ApplyToxin(id)`: no other arguments.
-- `ApplyWeaken(id, amount, recoverPerTurn)`: amount determines the amount of damage to subtract from the Vek's weapons. recoverPerTurn is the amount to recover per turn, can be negative.
+- `ApplyWeaken(id, amount, recoverPerTurn, recoverOnDamage)`: amount determines the amount of damage to subtract from the Vek's weapons. recoverPerTurn is the amount to recover per turn, can be negative. If recoverPerTurn is truthy, the amount of weakness will be lowered by the base amount of damage the base weapon would have dealt to units and buildings - an Alpha Crab weakened by 7 that hits two buildings would recover 6 weakness. Ignores all effects that alter damage such as shields, armor, boost, or acid.
 - `ApplyWet(id)`: no other arguments.
 
 Example: `ret:AddScript(string.format("Status.ApplyBonded(%s)", Board:GetPawn(p2):GetId()))`
