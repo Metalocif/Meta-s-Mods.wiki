@@ -14,7 +14,7 @@ To use this library in your mod, write `require(mod_loader.mods[modApi.currentMo
 - **Hail**, which applies Chill to chilled pawns, freezing them.
 - **Sandstorm**, which damages pawns, except metallic/rocky ones (looking at ImpactMaterial).
 - **Fog**, which applies Blind to pawns.
-- **Smog**, which applies Poison to pawns.
+- **Smog**, which applies Toxin to pawns.
 
 &nbsp;
 
